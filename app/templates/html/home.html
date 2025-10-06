@@ -1,0 +1,212 @@
+{% extends "based.html" %}
+
+{% block title %}Home | RoadSense{% endblock %}
+
+{% block content %}
+<style>
+    .custom-btn {
+        background-color: #4CAF50;
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        /* rounded button */
+    }
+
+    .custom-btn:hover {
+        background-color: #45a049;
+        color: #fff;
+    }
+
+    .stat-line {
+        width: 60%;
+        margin: 0 auto 15px auto;
+        border: 2px solid #4CAF50;
+        opacity: 1;
+    }
+
+    .text-success {
+        color: #4CAF50 !important;
+    }
+
+    .report-card {
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+    }
+
+    .report-card img {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+</style>
+<!-- Hero -->
+<section class="container my-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1><span style="color:black; font-weight:bold;">Road</span>
+                <span style="color:#4CAF50; font-weight:bold;">Sense</span>
+            </h1>
+            <h2><b>Smart Road, Safe Future</b></h2>
+            <hr style="width:50%; border:2px solid #4CAF50; opacity:1;">
+            <p>Gunakan kecerdasan buatan untuk mengantisipasi lubang jalan.<br>
+                Ciptakan masa depan transportasi yang lebih aman dan efisien.</p>
+            <button class="btn custom-btn px-4 py-2">Explore Me</button>
+        </div>
+        <!-- <div class="col-md-6 text-center">
+            <img src="../images/hero.jpg" class="img-fluid rounded" alt="Road Repair">
+        </div> -->
+    </div>
+</section>
+
+<!-- Rekap Laporan -->
+<section class="container my-5">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h3><b>Rekap Laporan</b></h3>
+            <p class="text-muted">Lihat informasi terbaru dalam dashboard laporan kerusakan</p>
+        </div>
+        <div class="col-md-4 text-md-end text-center mt-3 mt-md-0">
+            <button class="btn custom-btn px-4 py-2">Export Excel</button>
+        </div>
+    </div>
+</section>
+
+<!-- Statistik -->
+<section class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <h5><b>Total Reports</b></h5>
+            <hr class="stat-line">
+            <h1 class="fw-bold">12 <i class="bi bi-exclamation-triangle-fill text-success"></i></h1>
+            <p>Kumpulan total pengaduan yang harus di proses.</p>
+            <p class="text-success">+12% from last month</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <h5><b>Approved</b></h5>
+            <hr class="stat-line">
+            <h1 class="fw-bold">14 <i class="bi bi-check-circle-fill text-success"></i></h1>
+            <p>Kumpulan total pengaduan yang telah diverifikasi.</p>
+            <p class="text-success">Ready for repair</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <h5><b>Pending Review</b></h5>
+            <hr class="stat-line">
+            <h1 class="fw-bold">13 <i class="bi bi-arrow-repeat text-success"></i></h1>
+            <p>Kumpulan total pengaduan yang sedang tertunda.</p>
+            <p class="text-success">Requires attention</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <h5><b>Completed</b></h5>
+            <hr class="stat-line">
+            <h1 class="fw-bold">11 <i class="bi bi-clipboard-check-fill text-success"></i></h1>
+            <p>Kumpulan total pengaduan yang telah diselesaikan.</p>
+            <p class="text-success">Successfully resolved</p>
+        </div>
+    </div>
+</section>
+
+<!-- Detail Laporan -->
+<section class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><b>Detail Laporan</b></h3>
+        <div class="d-flex gap-2">
+            <!-- Dropdown Date -->
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">Date</button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Newest</a></li>
+                    <li><a class="dropdown-item" href="#">Oldest</a></li>
+                </ul>
+            </div>
+            <!-- Dropdown Severity -->
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">Severity</button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Low</a></li>
+                    <li><a class="dropdown-item" href="#">Medium</a></li>
+                    <li><a class="dropdown-item" href="#">High</a></li>
+                </ul>
+            </div>
+            <!-- Dropdown Status -->
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">Status</button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Pending</a></li>
+                    <li><a class="dropdown-item" href="#">Approved</a></li>
+                    <li><a class="dropdown-item" href="#">Completed</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cards laporan (sama seperti sebelumnya) -->
+    <div class="row">
+        <!-- <div class="col-md-4 mb-4">
+                <div class="card report-card">
+                    <img src="https://source.unsplash.com/400x200/?pothole,road" class="card-img-top" alt="Report">
+                    <div class="card-body">
+                        <span class="badge bg-danger">HIGH</span>
+                        <span class="badge bg-warning text-dark">PENDING</span>
+                        <p class="mt-2"><b>Location:</b> Jl. Gatot Subroto No.12, Jakarta<br>
+                            <b>Date:</b> 04 Sept 2025, 10:15 WIB<br>
+                            <b>Severity:</b> Sedang<br>
+                            <b>Status:</b> Pending<br>
+                            <b>Koordinat:</b> -6.2297, 106.6894
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn custom-btn btn-sm">Desc</button>
+                            <button class="btn btn-outline-success btn-sm rounded-pill">Map View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card report-card">
+                    <img src="https://source.unsplash.com/400x200/?pothole,road" class="card-img-top" alt="Report">
+                    <div class="card-body">
+                        <span class="badge bg-danger">HIGH</span>
+                        <span class="badge bg-warning text-dark">PENDING</span>
+                        <p class="mt-2"><b>Location:</b> Jl. Gatot Subroto No.12, Jakarta<br>
+                            <b>Date:</b> 04 Sept 2025, 10:15 WIB<br>
+                            <b>Severity:</b> Sedang<br>
+                            <b>Status:</b> Pending<br>
+                            <b>Koordinat:</b> -6.2297, 106.6894
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn custom-btn btn-sm">Desc</button>
+                            <button class="btn btn-outline-success btn-sm rounded-pill">Map View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card report-card">
+                    <img src="https://source.unsplash.com/400x200/?pothole,road" class="card-img-top" alt="Report">
+                    <div class="card-body">
+                        <span class="badge bg-danger">HIGH</span>
+                        <span class="badge bg-warning text-dark">PENDING</span>
+                        <p class="mt-2"><b>Location:</b> Jl. Gatot Subroto No.12, Jakarta<br>
+                            <b>Date:</b> 04 Sept 2025, 10:15 WIB<br>
+                            <b>Severity:</b> Sedang<br>
+                            <b>Status:</b> Pending<br>
+                            <b>Koordinat:</b> -6.2297, 106.6894
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn custom-btn btn-sm">Desc</button>
+                            <button class="btn btn-outline-success btn-sm rounded-pill">Map View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            Tambah 2 card lainnya sama seperti ini -->
+    </div>
+</section>
+
+<!-- Map View -->
+<section class="container my-5">
+    <h3><b>Map View</b></h3>
+    <p class="text-muted">Menampilkan kumpulan laporan terbaru mengenai kerusakan jalan yang terdeteksi</p>
+    <iframe src="https://maps.google.com/maps?q=jakarta&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="400"
+        style="border:0; border-radius:12px;"></iframe>
+</section>
+{% endblock %}

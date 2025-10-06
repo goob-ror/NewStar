@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadSense Employee Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 50px 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            width: 480px;
+            max-width: 90%;
+        }
+
+        .login-card h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .login-card h2 {
+            font-weight: 600;
+            font-size: 1.75rem;
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .login-card p.subtitle {
+            color: #6c757d;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-weight: 500;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-button.active {
+            background: #fff;
+            color: #28a745;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15);
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+        }
+
+        .tab-button.active:hover {
+            background: #fff;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            height: 50px;
+            border: 1px solid #e0e0e0;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            transition: color 0.2s ease;
+            font-size: 1.2rem;
+        }
+
+        .password-toggle:hover {
+            color: #28a745;
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: #28a745;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-login:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .form-check-input {
+            border-radius: 4px;
+            border: 2px solid #d0d0d0;
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-check-input:checked {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+        .form-check-label {
+            margin-left: 8px;
+            color: #1a1a1a;
+            font-size: 0.9rem;
+        }
+
+        .forgot-link {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Road<span style="color:#28a745;">Sense</span></h1>
+        <h2>Employee Portal</h2>
+        <p class="subtitle">Secure access to your workspace</p>
+
+        <!-- Tabs -->
+        <div class="tab-container">
+            <button class="tab-button active">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login
+            </button>
+            <button class="tab-button" onclick="window.location.href='/register'">
+                <i class="bi bi-person-plus"></i>
+                Register
+            </button>
+        </div>
+
+        <form action="/login" method="post">
+            <div class="mb-3">
+                <label for="employee_id" class="form-label">Employee ID / Email</label>
+                <input type="text" class="form-control" id="employee_id" name="employee_id" placeholder="Enter your employee ID or email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                    <i class="bi bi-eye password-toggle" onclick="togglePassword()"></i>
+                </div>
+            </div>
+            <div class="bottom-options">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <a href="/forgot-password" class="forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-login">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Sign In to Portal
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const icon = document.querySelector('.password-toggle');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                passInput.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+</body>
+</html>

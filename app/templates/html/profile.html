@@ -1,0 +1,83 @@
+{# templates/profile.html #}
+{% extends "based.html" %}
+{% block title %}Profile | RoadSense{% endblock %}
+{% block content %}
+<section class="container my-5">
+    <div class="card shadow-sm border-0 p-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                    style="width:80px; height:80px; font-size:24px; font-weight:600;">
+                    {{ user.initials }}
+                </div>
+                <div class="ms-3">
+                    <h5 class="mb-0">{{ details.full_name or "User" }}</h5>
+                    <small class="text-muted">{{ details.job_title or "-" }}</small><br>
+                    <small class="text-muted">{{ details.department or "-" }}</small>
+                </div>
+            </div>
+            <a href="/profile/edit" class="btn btn-dark">
+                <i class="bi bi-pencil-square me-1"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Personal Info -->
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-person-fill me-2"></i> Personal Information</h6>
+
+                    <div class="mb-3">
+                        <small class="text-muted"><i class="bi bi-tag me-2"></i>Employee ID</small>
+                        <p class="mb-0 fw-semibold">{{ user.employee_id }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted"><i class="bi bi-envelope me-2"></i>Email Address</small>
+                        <p class="mb-0 fw-semibold">{{ user.email }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted"><i class="bi bi-telephone me-2"></i>Phone Number</small>
+                        <p class="mb-0 fw-semibold">{{ details.phone or "-" }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted"><i class="bi bi-geo-alt me-2"></i>Address</small>
+                        <p class="mb-0 fw-semibold">{{ details.address or "-" }}</p>
+                    </div>
+                    <div>
+                        <small class="text-muted"><i class="bi bi-calendar me-2"></i>Join Date</small>
+                        <p class="mb-0 fw-semibold">{{ details.join_date or "-" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-gear-fill me-2"></i> Account Settings</h6>
+
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                        <div>
+                            <span class="fw-semibold">Change Password</span><br>
+                            <small class="text-muted">Update your account password</small>
+                        </div>
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between py-2">
+                        <div>
+                            <a href="/logout" class="fw-semibold text-danger text-decoration-none">Log Out</a><br>
+                            <small class="text-muted">Sign out of your account</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
